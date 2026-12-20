@@ -22,14 +22,6 @@ service vendor.qcrild3 /vendor/bin/hw/qcrilNrd -c 3
     group radio cache inet misc audio log readproc wakelock oem_2901 oem_2912
     capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
 
-service vendor.qcrild_service-sh /vendor/bin/init.qcrild.sh
-    class main
-    user root
-    group root
-    oneshot
-
-on property:vold.decrypt=trigger_restart_framework
-    start vendor.qcrild_service-sh
 
 on property:persist.radio.multisim.config=ssss && property:ro.baseband=msm && property:ro.vendor.radio.noril=""
     stop vendor.qcrild
@@ -87,3 +79,6 @@ on property:ro.boot.product.vendor.sku=kera
 
 on early-init && property:ro.baseband=apq
     setprop ro.radio.noril yes
+on property:ro.bootmode=charger
+    stop vendor.qcrild
+    stop vendor.qcrild2
